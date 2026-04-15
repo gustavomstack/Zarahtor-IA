@@ -93,7 +93,7 @@ export default function DashboardPage() {
   };
 
   const updateStatus = async (id: string, status: string) => {
-    const { error } = await supabase.from('apps').update({ status }).eq('id', id);
+    const { error } = await supabase.from('apps').update({ status: status as 'draft' | 'processing' | 'completed' | 'published' | 'archived' | 'error' }).eq('id', id);
     if (error) {
       toast.error('Erro ao atualizar');
     } else {

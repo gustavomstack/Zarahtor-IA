@@ -69,7 +69,7 @@ export default function AdminPage() {
   };
 
   const updateUserRole = async (userId: string, role: string) => {
-    const { error } = await supabase.from('user_roles').upsert({ user_id: userId, role }, { onConflict: 'user_id,role' });
+    const { error } = await supabase.from('user_roles').upsert({ user_id: userId, role: role as 'admin' | 'moderator' | 'user' });
     if (error) {
       toast.error('Erro ao atualizar role');
     } else {
